@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "PandaSaver",
+    "slug": "pandasaver",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "scheme": "pandasaver",
+    "splash": {
+      "backgroundColor": "#0F2027"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.pandasaver.app",
+      "infoPlist": {
+        "NSPhotoLibraryAddUsageDescription": "PandaSaver needs access to save downloaded videos to your photo library.",
+        "NSPhotoLibraryUsageDescription": "PandaSaver needs access to save downloaded videos to your photo library."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0F2027"
+      },
+      "package": "com.pandasaver.app",
+      "permissions": [
+        "WRITE_EXTERNAL_STORAGE",
+        "READ_EXTERNAL_STORAGE",
+        "READ_MEDIA_VIDEO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_MEDIA_AUDIO"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow PandaSaver to save videos to your gallery.",
+          "savePhotosPermission": "Allow PandaSaver to save videos to your gallery."
+        }
+      ],
+      "expo-asset"
+    ],
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "78e6a262-6b38-44c4-9f59-3519aaf3219e"
+      }
+    }
+  }
+}

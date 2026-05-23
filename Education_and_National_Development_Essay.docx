@@ -1,0 +1,46 @@
+# Add Support for TikTok Image Carousels
+
+This plan outlines the steps required to identify and download image-only posts from TikTok instead of treating everything as a single video. 
+
+## User Review Required
+
+> [!IMPORTANT]  
+> Please review this plan before proceeding. It covers the necessary changes to fetch and download multiple images correctly.
+
+## Proposed Changes
+
+### 1. Update Media Interfaces
+Update the API response typings to identify image arrays.
+
+#### [MODIFY] `services/tikwm.ts`
+- Add an `images?: string[]` optional property to `TikTokVideoData`.
+- This ensures we capture the array of direct image links returned by the TikWM API for image posts.
+
+#### [MODIFY] `services/mediaFetcher.ts`
+- Update `UnifiedMediaData` to include a `type: 'video' | 'image'` property.
+- Update `downloadUrl` to support arrays or add `imageUrls?: string[]`.
+- During the TikTok parsing step, check if `data.images` exists and has length > 0. If so, map it to `imageUrls` and set `type = 'image'`.
+
+### 2. Update Download Logic
+Update the downloader service to handle downloading multiple files.
+
+#### [MODIFY] `services/downloader.ts`
+- Add a new function `downloadAndSaveImages(urls: string[], prefix: string)` or update `downloadAndSaveVideo` to generically accept `UnifiedMediaData`.
+- **For Mobile (`expo-file-system`)**: Iterate through `imageUrls`, download each file locally with `.jpg` extensions, and save them individually to the user's gallery using `expo-media-library`.
+- **For Web (`Platform.OS === 'web'`)**: Trigger a sequential fetch and download for each image. Note: modern browsers might prompt the user to "Allow downloading multiple files" when multiple `a.click()` events are triggered.
+
+### 3. Update the User Interface
+Make the PreviewCard dynamically adapt to videos vs image carousels.
+
+#### [MODIFY] `components/PreviewCard.tsx`
+- Conditionally change the button text based on the media type (e.g., "Download Video" vs "Download 5 Images").
+- Update the `onDownload` handler to pass the correct payload to the new downloader function.
+
+## Verification Plan
+
+### Manual Verification
+1. Open the App in Web (and Mobile if possible).
+2. Paste a TikTok link containing an image carousel.
+3. Verify the Preview Card recognizes it as an Image post.
+4. Click Download.
+5. Verify multiple image files are downloaded with the `.jpg` extension (instead of a single `.mp4`).

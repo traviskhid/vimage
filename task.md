@@ -1,0 +1,6 @@
+- [ ] Create `services/cobalt.ts` generic downloader
+- [ ] Update `services/instagram.ts` to use Cobalt instead of RapidAPI
+- [ ] Create `services/snapchat.ts` to use Cobalt
+- [ ] Update `services/mediaFetcher.ts` to handle Instagram and Snapchat using Cobalt
+- [ ] Update `components/PreviewCard.tsx` UI colors for Instagram and Snapchat
+- [ ] Update placeholder in `app/index.tsx`
