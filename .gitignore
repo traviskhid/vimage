@@ -1,0 +1,25 @@
+# Node modules
+node_modules/
+
+# Expo
+.expo/
+
+# Web build output
+web-build/
+
+# editor directories and files
+.vscode/
+.DS_Store
+
+# npm logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# environment files
+.env
+.env.*
+
+# misc
+dist/
+coverage/
