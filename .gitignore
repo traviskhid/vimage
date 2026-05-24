@@ -23,6 +23,3 @@ yarn-error.log*
 # misc
 dist/
 coverage/
-
-# Local Netlify folder
-.netlify
