@@ -15,7 +15,8 @@
       "bundleIdentifier": "com.pandasaver.app",
       "infoPlist": {
         "NSPhotoLibraryAddUsageDescription": "PandaSaver needs access to save downloaded videos to your photo library.",
-        "NSPhotoLibraryUsageDescription": "PandaSaver needs access to save downloaded videos to your photo library."
+        "NSPhotoLibraryUsageDescription": "PandaSaver needs access to save downloaded videos to your photo library.",
+        "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
