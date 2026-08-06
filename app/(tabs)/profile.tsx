@@ -1,13 +1,16 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, useWindowDimensions } from 'react-native';
 import { User } from 'lucide-react-native';
 
 export default function ProfileScreen() {
+  const { width } = useWindowDimensions();
   return (
     <View style={styles.container}>
-      <User size={64} color="#007AFF" />
-      <Text style={styles.title}>Profile</Text>
-      <Text style={styles.subtitle}>Your profile details will appear here.</Text>
+      <View style={[styles.content, { maxWidth: width > 768 ? 600 : '100%' }]}>
+        <User size={64} color="#007AFF" />
+        <Text style={styles.title}>Profile</Text>
+        <Text style={styles.subtitle}>Your profile details will appear here.</Text>
+      </View>
     </View>
   );
 }
@@ -18,6 +21,11 @@ const styles = StyleSheet.create({
     backgroundColor: '#0F2027',
     alignItems: 'center',
     justifyContent: 'center',
+    padding: 24,
+  },
+  content: {
+    alignItems: 'center',
+    width: '100%',
   },
   title: {
     fontSize: 24,

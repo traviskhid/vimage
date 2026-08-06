@@ -10,9 +10,10 @@ import {
   ScrollView,
   Alert,
   AppState,
-  AppStateStatus
+  AppStateStatus,
+  useWindowDimensions
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Clipboard from 'expo-clipboard';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Search, ClipboardCopy, X, Music, Video } from 'lucide-react-native';
@@ -23,6 +24,8 @@ import { downloadMedia } from '../../services/downloader';
 import { saveToHistory } from '../../services/history';
 
 export default function HomeScreen() {
+  const { width } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
   const [url, setUrl] = useState('');
   const [loading, setLoading] = useState(false);
   const [mediaData, setMediaData] = useState<UnifiedMediaData | null>(null);
@@ -113,14 +116,15 @@ export default function HomeScreen() {
 
   return (
     <LinearGradient colors={['#0F2027', '#203A43', '#2C5364']} style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
+      <View style={[styles.safeArea, { paddingTop: Math.max(insets.top, 20), paddingBottom: Math.max(insets.bottom, 20) }]}>
         <KeyboardAvoidingView 
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           style={styles.content}
         >
           <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
-            <View style={styles.header}>
-              <Text style={styles.logo}>PandaSaver</Text>
+            <View style={[styles.maxWidthContainer, { maxWidth: width > 768 ? 600 : '100%' }]}>
+              <View style={styles.header}>
+                <Text style={styles.logo}>PandaSaver</Text>
               <Text style={styles.subtitle}>Download videos without watermarks</Text>
             </View>
 
@@ -183,9 +187,10 @@ export default function HomeScreen() {
                 isDownloaded={downloaded}
               />
             )}
+            </View>
           </ScrollView>
         </KeyboardAvoidingView>
-      </SafeAreaView>
+      </View>
     </LinearGradient>
   );
 }
@@ -202,8 +207,11 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     padding: 24,
-    alignItems: 'center',
     paddingTop: 60,
+  },
+  maxWidthContainer: {
+    width: '100%',
+    alignSelf: 'center',
   },
   header: {
     alignItems: 'center',

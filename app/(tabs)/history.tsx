@@ -7,9 +7,10 @@ import {
   TouchableOpacity,
   StyleSheet,
   Alert,
+  useWindowDimensions
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Trash2, Download, Trash } from 'lucide-react-native';
 import { useFocusEffect } from 'expo-router';
 import { getHistory, clearHistory, saveToHistory } from '../../services/history';
@@ -19,6 +20,9 @@ import { GlassCard } from '../../components/GlassCard';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function HistoryScreen() {
+  const { width } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+  const numColumns = width > 768 ? 2 : 1;
   const [history, setHistory] = useState<UnifiedMediaData[]>([]);
 
   useFocusEffect(
@@ -103,7 +107,7 @@ export default function HistoryScreen() {
 
   return (
     <LinearGradient colors={['#0F2027', '#203A43', '#2C5364']} style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
+      <View style={[styles.safeArea, { paddingTop: Math.max(insets.top, 20), paddingBottom: Math.max(insets.bottom, 20) }]}>
         <View style={styles.header}>
           <Text style={styles.heading}>History</Text>
           {history.length > 0 && (
@@ -124,14 +128,17 @@ export default function HistoryScreen() {
           </View>
         ) : (
           <FlatList
+            key={numColumns}
             data={history}
             keyExtractor={(item) => item.id}
             renderItem={renderItem}
             contentContainerStyle={styles.list}
             showsVerticalScrollIndicator={false}
+            numColumns={numColumns}
+            columnWrapperStyle={numColumns > 1 ? styles.columnWrapper : undefined}
           />
         )}
-      </SafeAreaView>
+      </View>
     </LinearGradient>
   );
 }
@@ -166,7 +173,11 @@ const styles = StyleSheet.create({
     paddingBottom: 32,
     gap: 12,
   },
+  columnWrapper: {
+    gap: 12,
+  },
   historyItem: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     padding: 12,

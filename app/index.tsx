@@ -1,10 +1,10 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Dimensions, Image } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView, useWindowDimensions, Image } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Lock, Plus, Pencil, User, Skull, Smile } from 'lucide-react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 
-const { width, height } = Dimensions.get('window');
+// Responsive dimensions handled inside the component
 
 const profiles = [
   { id: '1', name: 'Travis.Calm...', type: 'user', icon: User, color: ['#4FACFE', '#00F2FE'], locked: false },
@@ -15,6 +15,7 @@ const profiles = [
 
 export default function RoleSelectionScreen() {
   const router = useRouter();
+  const { width, height } = useWindowDimensions();
 
   const handleProfileSelect = (profileId: string) => {
     // In the future, we can set the selected role in global state here
@@ -26,7 +27,7 @@ export default function RoleSelectionScreen() {
       <ScrollView contentContainerStyle={styles.scrollContent} bounces={false}>
         
         {/* Featured Content Hero Section */}
-        <View style={styles.heroSection}>
+        <View style={[styles.heroSection, { width, height: height * 0.55 }]}>
           <LinearGradient
             colors={['#1a1a2e', '#16213e', '#0F2027']}
             style={styles.heroGradient}
@@ -47,7 +48,7 @@ export default function RoleSelectionScreen() {
         <View style={styles.profilesSection}>
           <Text style={styles.headerTitle}>Choose Your Profile</Text>
 
-          <View style={styles.grid}>
+          <View style={[styles.grid, { maxWidth: width > 768 ? 600 : 400 }]}>
             {profiles.map((profile) => (
               <TouchableOpacity
                 key={profile.id}
@@ -105,8 +106,6 @@ const styles = StyleSheet.create({
     flexGrow: 1,
   },
   heroSection: {
-    width: width,
-    height: height * 0.55,
     position: 'relative',
     justifyContent: 'flex-end',
     alignItems: 'center',
@@ -163,7 +162,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 20,
     paddingHorizontal: 20,
-    maxWidth: 400, // Keeps it tight on larger screens
+    // Max width controlled dynamically inline
   },
   profileItem: {
     alignItems: 'center',
